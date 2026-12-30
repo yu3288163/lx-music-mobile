@@ -1,0 +1,17 @@
+services:
+  lx-tvbox:
+    build: .
+    container_name: lx-tvbox
+    restart: unless-stopped
+    ports:
+      - "8899:8899"
+    volumes:
+      # py 源目录：换文件后执行 curl -X POST http://NASIP:8899/reload 即可，不用重启容器
+      - ./sources:/app/sources
+    environment:
+      - LX_PORT=8899
+      # 要开鉴权就取消下一行注释，并填一个足够长的随机串
+      # - LX_TOKEN=在此填入随机token
+      # 跨源聚合搜索的并发与总超时（爱听源过人机验证较慢，别调太小）
+      - LX_SEARCH_WORKERS=8
+      - LX_SEARCH_TIMEOUT=25
